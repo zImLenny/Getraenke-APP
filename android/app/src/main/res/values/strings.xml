@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Getränke</string>
+    <!-- Adresse der Web-App auf Render. Nach einer Änderung baut GitHub die APK neu. -->
+    <string name="app_url" translatable="false">https://getraenke-app.onrender.com</string>
+</resources>
