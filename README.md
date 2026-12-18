@@ -175,6 +175,19 @@ Die App ist eine Web-App (PWA). Du brauchst keinen App Store und keinen eigenen 
 
 Danach startet die App wie eine normale App, ohne Browser-Leiste.
 
+**Android-App (APK)**
+
+Der Ordner `android/` enthält eine kleine App. Sie zeigt die Web-App im Vollbild. GitHub baut daraus bei jeder Änderung in `android/` eine APK.
+
+1. Die Adresse in `android/app/src/main/res/values/strings.xml` (`app_url`) auf deine Render-Adresse setzen.
+2. Auf GitHub: **Actions** → **Android-App** → den neuesten Lauf öffnen → unten **getraenke-app** herunterladen.
+3. Die ZIP-Datei entpacken und `app-debug.apk` auf das Handy kopieren.
+4. Die APK öffnen und „Installation aus unbekannten Quellen“ erlauben.
+
+Die Inhalte der App kommen immer live von Render. Eine neue APK brauchst du nur, wenn sich `android/` ändert. Jeder Lauf baut mit einem neuen Testschlüssel. Für ein Update deinstallierst du die alte App zuerst. Danach musst du dich neu anmelden.
+
+Links zu PayPal oder zur Banking-App öffnen außerhalb der App.
+
 ## Ablauf einer Feier
 
 1. Admin → Tab **Getränke**: Getränke mit Preis anlegen.
