@@ -160,9 +160,9 @@ function drawBoard(el, l) {
     h('div', { class: 'v' }, top ? top.name : '–'),
     h('div', { class: 'muted small' }, top ? `${top.count} ${top.count === 1 ? one : many}` : 'Noch niemand'));
   el.replaceChildren(
-    h('h2', { style: 'margin-top:20px' }, 'Bestenliste'),
+    h('h2', { style: 'margin-top:0' }, 'Bestenliste'),
     l.boardVisible ? '' : h('p', { class: 'muted small' }, 'Nur Admins sehen das. Für alle einschalten: Admin → Event.'),
-    h('div', { class: 'board' }, tile('🍺', ['Bier', 'Biere'], l.board.bier), tile('🍹', ['Mischgetränk', 'Mischgetränke'], l.board.misch)));
+    h('div', { class: 'board', style: 'margin-bottom:16px' }, tile('🍺', ['Bier', 'Biere'], l.board.bier), tile('🍹', ['Mischgetränk', 'Mischgetränke'], l.board.misch)));
 }
 
 async function renderGuest() {
@@ -194,12 +194,11 @@ async function renderGuest() {
   if (summary.event.endedAt) return renderBill(summary);
 
   const counts = new Map(summary.perDrink.map((r) => [r.drinkId, r.count]));
+  // Den Betrag sehen Gäste erst nach dem Event (renderBill). Admins sehen ihn im Admin-Bereich.
   const totalCount = h('span', { class: 'num' });
-  const totalSum = h('span', { class: 'num' });
 
   function updateTotals(s) {
     totalCount.textContent = `${s.totalCount} Getränk${s.totalCount === 1 ? '' : 'e'}`;
-    totalSum.textContent = fmt(s.totalCents);
   }
   updateTotals(summary);
 
@@ -229,11 +228,11 @@ async function renderGuest() {
     h('div', { class: 'hello' },
       h('h1', {}, `Hallo ${state.user.displayName}!`),
       h('span', { class: 'muted small' }, 'Tippe + für jedes Getränk')),
+    board,
     drinks.length
       ? h('div', { class: 'drinks' }, list)
       : h('div', { class: 'card muted center' }, 'Noch keine Getränke angelegt.'),
-    board,
-    h('div', { class: 'totalbar' }, totalCount, totalSum),
+    h('div', { class: 'totalbar' }, totalCount),
   );
 }
 
