@@ -8,9 +8,9 @@ Der Admin sieht, wer was getrunken hat, und korrigiert Fehler.
 **Gäste**
 - Registrieren und anmelden (Benutzername + Passwort, optional mit Einladungscode).
 - Neue Gäste warten auf Freigabe durch den Admin. Erst danach können sie buchen. Die Seite wechselt nach der Freigabe von selbst.
-- Bestenliste unter den Plus-Knöpfen: Wer im laufenden Event am meisten Bier und am meisten Mischgetränke hatte. Aktualisiert sich alle 10 Sekunden.
+- Bestenliste ganz oben auf der Seite: Wer im laufenden Event am meisten Bier und am meisten Mischgetränke hatte. Aktualisiert sich alle 10 Sekunden.
 - Für jedes Getränk einen großen **+**-Knopf. Es gibt **kein Minus**.
-- Eigene Anzahl und eigene Summe in Euro sehen.
+- Eigene Anzahl sehen. Die Summe in Euro erscheint erst nach dem Ende des Events.
 - Schutz gegen Doppel-Tipp (0,8 Sekunden).
 - Läuft im Browser. Gäste können die Seite zum Startbildschirm hinzufügen (siehe [App aufs Telefon bringen](#app-aufs-telefon-bringen)).
 
