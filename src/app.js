@@ -505,12 +505,13 @@ async function createApp(config = {}) {
     // Kommen später Getränke dazu, ist der Rest wieder offen.
     const cents = req.body.amount === undefined ? null : priceToCents(req.body.amount, 'Betrag');
     if (cents === 0) throw new HttpError(400, 'Betrag muss größer als 0 sein. Sonst Haken weglassen.');
-    const info = await db.run(`INSERT OR REPLACE INTO payments (event_id, user_id, paid_cents)
-      SELECT ?, ?, COALESCE(?, SUM(price_cents)) FROM consumptions
-      WHERE event_id = ? AND user_id = ? AND deleted_at IS NULL HAVING COUNT(*) > 0`,
-      eventId, userId, cents, eventId, userId);
-    if (!info.changes) throw new HttpError(404, 'Keine Buchungen dieser Person in diesem Event.');
-    res.json(await db.get('SELECT paid_cents AS paidCents FROM payments WHERE event_id = ? AND user_id = ?', eventId, userId));
+    // Einfaches SQL ohne HAVING: Die alte Abfrage mit HAVING ohne GROUP BY scheiterte auf Turso.
+    const row = await db.get(`SELECT COUNT(*) AS n, SUM(price_cents) AS total FROM consumptions
+      WHERE event_id = ? AND user_id = ? AND deleted_at IS NULL`, eventId, userId);
+    if (!Number(row.n)) throw new HttpError(404, 'Keine Buchungen dieser Person in diesem Event.');
+    const paidCents = cents ?? Number(row.total);
+    await db.run('INSERT OR REPLACE INTO payments (event_id, user_id, paid_cents) VALUES (?, ?, ?)', eventId, userId, paidCents);
+    res.json({ paidCents });
   });
 
   // Öffnet das neueste Event wieder, falls es aus Versehen beendet wurde.
