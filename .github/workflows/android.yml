@@ -27,7 +27,7 @@ jobs:
           gradle-version: "8.9"
       - name: APK bauen
         working-directory: android
-        run: gradle assembleDebug
+        run: gradle assembleDebug testDebugUnitTest
       - uses: actions/upload-artifact@v4
         with:
           name: getraenke-app

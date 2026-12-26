@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hell. Die WebView zeigt die Webseite hell (prefers-color-scheme: light). -->
+<resources>
+    <color name="bar_bg">#fafaf9</color>
+    <color name="bar_fg">#1c1917</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/bar_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/bar_bg</item>
+    </style>
+</resources>

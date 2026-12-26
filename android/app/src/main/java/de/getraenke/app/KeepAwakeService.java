@@ -45,7 +45,7 @@ public class KeepAwakeService extends Service {
     private void ping() {
         boolean ok;
         try {
-            HttpURLConnection c = (HttpURLConnection) new URL(getString(R.string.app_url) + "/api/config").openConnection();
+            HttpURLConnection c = (HttpURLConnection) new URL(MainActivity.savedUrl(this) + "/api/config").openConnection();
             c.setConnectTimeout(30000);
             c.setReadTimeout(90000); // Aufwachen dauert bei Render bis zu 1 Minute.
             ok = c.getResponseCode() == 200;

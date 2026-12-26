@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dunkel, wenn das Handy im Dark Mode ist. Die WebView meldet dann prefers-color-scheme: dark. -->
+<resources>
+    <color name="bar_bg">#0c0a09</color>
+    <color name="bar_fg">#fafaf9</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/bar_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/bar_bg</item>
+    </style>
+</resources>
